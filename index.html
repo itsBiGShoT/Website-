@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <link rel="icon" type="image/png" href="Pictures/arm.png">
+<meta charset="UTF-8">
+<title>دنیای فوتبال</title>
+<style>
+@import url('https://cdn.fontcdn.ir/Font/Vazir/Vazir.css');
+body {
+  font-family: Vazir, sans-serif;
+  margin: 0;
+  direction: rtl;
+  background: #f2f2f2;
+  color: #000;
+  transition: 0.5s;
+  line-height: 1.8;
+}
+header {
+    background: linear-gradient(90deg, #006400, #00a000);
+  color: white;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+nav {
+  background: #145a23;
+  padding: 12px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+nav a:hover {color: yellow;}
+.card {
+  background: white;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  transition: 0.5s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+body.dark {
+  background: #1e1e1e;
+  color: #eee;
+}
+body.dark .card {
+  background: #2c2c2c;
+  color: #eee;
+}
+body.dark a {color: #2ecc71;}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* دو ستون */
+  gap: 20px;
+  text-align: center;
+}
+.gallery img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+.gallery p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* کلید کشیدنی */
+.switch {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+.switch input {opacity: 0; width: 0; height: 0;}
+.slider {
+  position: absolute; cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc; transition: .4s;
+  border-radius: 34px;
+}
+.slider:before {
+  position: absolute;
+  content: "☀️"; /* خورشید پیش‌فرض */
+  height: 26px; width: 26px;
+  left: 4px; bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+input:checked + .slider {background-color: #2ecc71;}
+input:checked + .slider:before {
+  transform: translateX(26px);
+  content: "🌙"; /* ماه وقتی تاریکه */
+}
+footer {
+  background: #145a23;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+</style>
+<link rel="icon"type="image/png"href="akssite">
+</head>
+<body>
+
+<header>
+  <h1>دنیای فوتبال</h1>
+</header>
+
+<nav>
+  <a href="index.html">خانه</a>
+  <a href="files/about.html">درباره ما</a>
+  <a href="files/teams.html">تیم‌ها</a>
+  <a href="files/news.html">اخبار ورزشی</a>
+  
+</nav>
+
+<div class="card">
+  <h2>به سایت دنیای فوتبال خوش آمدید!</h2>
+  <p>
+    «دنیای فوتبال» یک وب‌سایت آموزشی و سرگرمی است که برای علاقه‌مندان به فوتبال طراحی شده. 
+    در اینجا می‌توانید اطلاعات کامل درباره‌ی تیم‌های بزرگ ایرانی و خارجی پیدا کنید، تاریخچه‌ی باشگاه‌ها را بخوانید، افتخاراتشان را مرور کنید و حتی ارزش مالی هر تیم را ببینید.
+  </p>
+  <p>
+    این سایت بخش‌های مختلفی دارد:  
+    - صفحه‌ی <strong>تیم‌ها</strong> که در آن کارت‌های همه‌ی باشگاه‌های مطرح قرار گرفته و با کلیک روی هر تیم می‌توانید وارد صفحه‌ی اختصاصی آن شوید.  
+    - بخش <strong>اخبار ورزشی</strong> که آخرین خبرهای فوتبال ایران و جهان را با متن‌های طولانی و قابل اسکرول نمایش می‌دهد.  
+    - صفحه‌ی <strong>درباره ما</strong> که توضیح می‌دهد این پروژه چگونه ساخته شده و هدفش چیست.  
+  </p>
+  <p>
+    یکی از ویژگی‌های جذاب سایت، حالت <strong>روز/شب</strong> است. با کلید کشیدنی پایین سمت چپ می‌توانید ظاهر سایت را تغییر دهید. اگر حالت شب را انتخاب کنید، رنگ‌ها تیره می‌شوند و مطالعه در محیط کم‌نور راحت‌تر خواهد بود. این انتخاب در مرورگر شما ذخیره می‌شود تا دفعه‌ی بعدی هم همان حالت باقی بماند.
+  </p>
+  <p>
+    هدف اصلی «دنیای فوتبال» این است که دانش‌آموزان و علاقه‌مندان بتوانند در قالب یک پروژه‌ی ساده‌ی وب، هم طراحی سایت را یاد بگیرند و هم اطلاعات فوتبالی خود را افزایش دهند. 
+    این سایت به‌عنوان یک پروژه‌ی مدرسه ساخته شده اما می‌تواند پایه‌ای برای توسعه‌های بزرگ‌تر باشد؛ مثل اضافه کردن جدول لیگ‌ها، نتایج زنده، یا حتی گالری عکس و ویدیو.
+  </p>
+  <p>
+    پس اگر عاشق فوتبال هستید، اینجا بهترین جا برای شروع است. از تیم‌های محبوب داخلی مثل پرسپولیس، استقلال، سپاهان و تراکتور گرفته تا باشگاه‌های بزرگ اروپایی مثل رئال مادرید، بارسلونا، بایرن مونیخ، منچستر یونایتد، یوونتوس، لیورپول، پاری سن ژرمن و چلسی، همه در یک سایت جمع شده‌اند. 
+    می‌توانید ساعت‌ها در این سایت بچرخید، اطلاعات بخوانید و از طراحی ساده و زیبا لذت ببرید.
+  </p>
+</div>
+
+<div class="card">
+  <h2>گالری فوتبال</h2>
+  <div class="gallery">
+    <div>
+      <img src="Pictures/r.jpeg" alt="رئال مادرید">
+      <p>رئال مادرید؛ پرافتخارترین باشگاه اروپا، با تاریخ درخشان، ستاره‌های بزرگ و فلسفه «کهکشانی‌ها» که نماد قدرت و شکوه فوتبال جهان است.</p>
+    </div>
+    <div>
+      <img src="Pictures/m.jpeg" alt="بارسلونا">
+      <p>بارسلونا: تیمی افسانه‌ای با سبک تیکی‌تاکا، نماد فوتبال زیبا و پاس‌های بی‌پایان</p>
+    </div>
+    <div>
+      <img src="Pictures/p.jpeg" alt="پرسپولیس">
+      <p>پرسپولیس: پرافتخارترین تیم ایران، با هواداران پرشور و سبک بازی هجومی که همیشه نماد غیرت و قرمزِ جاودانه فوتبال آسیاست.
+</p>
+    </div>
+    <div>
+      <img src="Pictures/b.jpeg" alt="بایرن مونیخ">
+      <p>بایرن مونیخ؛ قدرت اول فوتبال آلمان</p>
+    </div>
+  </div>
+</div>
+
+<!-- کلید کشیدنی پایین سمت چپ -->
+<label class="switch">
+  <input type="checkbox" id="themeToggle">
+  <span class="slider"></span>
+</label>
+
+<script>
+if(localStorage.getItem('theme')==='dark'){
+  document.body.classList.add('dark');
+  document.getElementById('themeToggle').checked = true;
+}
+document.getElementById('themeToggle').addEventListener('change', function(){
+  document.body.classList.toggle('dark');
+  if(document.body.classList.contains('dark')){
+    localStorage.setItem('theme','dark');
+  }else{
+    localStorage.setItem('theme','light');
+  }
+});
+</script>
+<footer>
+  <p>✨ طراحی شده برای پروژه مدرسه استاد حامدی✨</p>
+  <br>
+  <p>تمام حقوق برای سایت دنیای فوتبال محفوظ است. </p>
+</footer>
+</body>
+</html>

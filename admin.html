@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fa">
+    <link rel="icon" type="image/png" href="Pictures/arm.png">
+<head>
+<meta charset="UTF-8">
+<title>پنل مدیریت | دنیای فوتبال</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  font-family: "Vazirmatn", sans-serif;
+  direction: rtl;
+  background: #f2f4f7;
+  margin: 0;
+  color: #333;
+  transition: 0.5s;
+}
+header {
+  background: linear-gradient(90deg, #006400, #00a000);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+nav {
+  background-color: #145a23;
+  padding: 12px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav a:hover { color: yellow; }
+.card {
+  background: white;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  max-width: 700px;
+}
+.card h2 { color: #1e7f34; margin-bottom: 15px; }
+label { display: block; margin-top: 10px; font-weight: 600; color: #444; }
+input, textarea {
+  width: 100%; padding: 10px; margin-top: 5px;
+  border-radius: 8px; border: 1px solid #ccc;
+}
+button {
+  margin-top: 12px; padding: 10px 15px;
+  background: #1e7f34; color: white; border: none;
+  border-radius: 8px; cursor: pointer; font-weight: bold;
+}
+button:hover { background: #145a23; }
+.list { display:flex; flex-direction:column; gap:10px; margin-top:15px; }
+.item {
+  display:flex; justify-content:space-between; align-items:center;
+  background:#fafafa; border:1px solid #ddd; border-radius:10px; padding:10px;
+}
+.actions { display:flex; gap:8px; }
+.actions button { padding:6px 10px; border-radius:8px; border:none; cursor:pointer; font-weight:700; }
+.btn-edit { background:#3b82f6; color:#fff; }
+.btn-delete { background:#dc2626; color:#fff; }
+
+/* حالت تاریک */
+body.dark {
+  background: #1e1e1e;
+  color: #eee;
+}
+body.dark .card {
+  background: #2c2c2c;
+  color: #eee;
+}
+body.dark a {color: #2ecc71;}
+
+/* کلید کشیدنی */
+.switch {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+.switch input {opacity: 0; width: 0; height: 0;}
+.slider {
+  position: absolute; cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc; transition: .4s;
+  border-radius: 34px;
+}
+.slider:before {
+  position: absolute;
+  content: "☀️";
+  height: 26px; width: 26px;
+  left: 4px; bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+input:checked + .slider {background-color: #2ecc71;}
+input:checked + .slider:before {
+  transform: translateX(26px);
+  content: "🌙";
+}
+</style>
+</head>
+<body>
+
+<!-- کلید کشیدنی پایین سمت چپ -->
+<label class="switch">
+  <input type="checkbox" id="themeToggle">
+  <span class="slider"></span>
+</label>
+
+<header><h1>پنل مدیریت</h1></header>
+<nav>
+    <a href="/index.html">خانه</a>
+  <a href="files/about.html">درباره ما</a>
+  <a href="files/teams.html">تیم‌ها</a>
+  <a href="files/news.html">اخبار ورزشی</a>
+  <a href="files/Bazi.html">گیم </a>
+</nav>
+
+<div class="card">
+  <h2>افزودن خبر جدید</h2>
+  <form id="newsForm">
+    <input type="hidden" id="editNewsId">
+    <label>عنوان خبر:</label>
+    <input type="text" id="newsTitle" required>
+    <label>متن خبر:</label>
+    <textarea id="newsContent" rows="6" required></textarea>
+    <label>تصویر (اختیاری):</label>
+    <input type="file" id="newsImage" accept="image/*">
+    <button type="submit">ذخیره خبر</button>
+  </form>
+  <h3>لیست خبرها</h3>
+  <div id="newsList" class="list"></div>
+</div>
+
+<div class="card">
+  <h2>افزودن تیم جدید</h2>
+  <form id="teamForm">
+    <input type="hidden" id="editTeamId">
+    <label>شناسه تیم (لاتین و یکتا):</label>
+    <input type="text" id="teamSlug" required>
+    <label>نام تیم:</label>
+    <input type="text" id="teamName" required>
+    <label>سال تأسیس:</label>
+    <input type="text" id="teamYear" required>
+    <label>توضیحات:</label>
+    <textarea id="teamDesc" rows="3" required></textarea>
+    <label>ارزش باشگاه:</label>
+    <input type="text" id="teamValue" required>
+    <label>لوگو (تصویر):</label>
+    <input type="file" id="teamLogo" accept="image/*">
+    <button type="submit">ذخیره تیم</button>
+  </form>
+  <h3>لیست تیم‌ها</h3>
+  <div id="teamList" class="list"></div>
+</div>
+
+<script>
+// تبدیل فایل به Base64
+function toBase64(file, callback){
+  const reader = new FileReader();
+  reader.onload = function(e){ callback(e.target.result); };
+  reader.readAsDataURL(file);
+}
+
+// خبرها
+document.getElementById("newsForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  let list=JSON.parse(localStorage.getItem("newsList"))||[];
+  const editId=document.getElementById("editNewsId").value;
+  const file=document.getElementById("newsImage").files[0];
+
+  if(file){
+    toBase64(file,function(base64Image){
+      saveNews(list, editId, base64Image);
+    });
+  } else {
+    saveNews(list, editId, "");
+  }
+});
+
+function saveNews(list, editId, image){
+  const item={id:editId?Number(editId):Date.now(),title:newsTitle.value,content:newsContent.value,image};
+  if(editId){list=list.map(n=>n.id==editId?item:n);} else {list.push(item);}
+  localStorage.setItem("newsList",JSON.stringify(list));
+  newsForm.reset();document.getElementById("editNewsId").value="";
+  renderNews();
+}
+
+function renderNews(){
+  const c=document.getElementById("newsList");c.innerHTML="";
+  let list=JSON.parse(localStorage.getItem("newsList"))||[];
+  if(list.length===0){c.innerHTML="<p>خبری نیست.</p>";return;}
+  list.forEach(n=>{
+    const row=document.createElement("div");row.className="item";
+    row.innerHTML=`<span>${n.title}</span>
+      <div class="actions">
+        <button class="btn-edit" onclick="editNews(${n.id})">ویرایش</button>
+        <button class="btn-delete" onclick="deleteNews(${n.id})">حذف</button>
+      </div>`;
+    c.appendChild(row);
+  });
+}
+function editNews(id){
+  let list=JSON.parse(localStorage.getItem("newsList"))||[];
+  const n=list.find(x=>x.id===id);
+  if(n){
+    document.getElementById("editNewsId").value=n.id;
+    newsTitle.value=n.title;
+    newsContent.value=n.content;
+    alert("تصویر قبلی ذخیره شده است.");
+  }
+}
+function deleteNews(id){
+  let list=JSON.parse(localStorage.getItem("newsList"))||[];
+  list=list.filter(x=>x.id!==id);
+  localStorage.setItem("newsList", JSON.stringify(list));
+  renderNews();
+}
+
+// تیم‌ها
+document.getElementById("teamForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  let list=JSON.parse(localStorage.getItem("teamList"))||[];
+  const editId=document.getElementById("editTeamId").value;
+  const slug=teamSlug.value.trim().toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');
+  const file=document.getElementById("teamLogo").files[0];
+
+  if(file){
+    toBase64(file,function(base64Logo){
+      saveTeam(list, editId, slug, base64Logo);
+    });
+  } else {
+    saveTeam(list, editId, slug, "");
+  }
+});
+
+function saveTeam(list, editId, slug, logo){
+  const item={id:editId?Number(editId):Date.now(),slug,name:teamName.value,year:teamYear.value,desc:teamDesc.value,value:teamValue.value,logo};
+  if(editId){
+    const duplicate=list.find(t=>t.slug===item.slug && t.id!=editId);
+    if(duplicate){return alert("این شناسه برای تیم دیگری استفاده شده.");}
+    list=list.map(t=>t.id==editId?item:t);
+  } else {
+    if(list.some(t=>t.slug===item.slug)){return alert("این شناسه قبلاً استفاده شده.");}
+    list.push(item);
+  }
+  localStorage.setItem("teamList",JSON.stringify(list));
+  teamForm.reset();document.getElementById("editTeamId").value="";
+  renderTeams();
+}
+
+function renderTeams(){
+  const c=document.getElementById("teamList");
+  c.innerHTML="";
+  let list=JSON.parse(localStorage.getItem("teamList"))||[];
+  if(list.length===0){c.innerHTML="<p>تیمی نیست.</p>";return;}
+  list.forEach(t=>{
+    const row=document.createElement("div");
+    row.className="item";
+    row.innerHTML=`
+      <span>${t.name} (${t.slug})</span>
+      <div class="actions">
+        <button class="btn-edit" onclick="editTeam(${t.id})">ویرایش</button>
+        <button class="btn-delete" onclick="deleteTeam(${t.id})">حذف</button>
+      </div>`;
+    c.appendChild(row);
+  });
+}
+
+function editTeam(id){
+  let list=JSON.parse(localStorage.getItem("teamList"))||[];
+  const t=list.find(x=>x.id===id);
+  if(t){
+    document.getElementById("editTeamId").value=t.id;
+    teamSlug.value=t.slug;
+    teamName.value=t.name;
+    teamYear.value=t.year;
+    teamDesc.value=t.desc;
+    teamValue.value=t.value;
+    alert("لوگوی قبلی ذخیره شده است.");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function deleteTeam(id){
+  let list = JSON.parse(localStorage.getItem("teamList")) || [];
+  list = list.filter(x => x.id !== id);
+  localStorage.setItem("teamList", JSON.stringify(list));
+  renderTeams();
+}
+
+// بارگذاری اولیه لیست‌ها
+renderNews();
+renderTeams();
+
+// حالت شب/روز
+if(localStorage.getItem('theme')==='dark'){
+  document.body.classList.add('dark');
+  document.getElementById('themeToggle').checked = true;
+}
+document.getElementById('themeToggle').addEventListener('change', function(){
+  document.body.classList.toggle('dark');
+  if(document.body.classList.contains('dark')){
+    localStorage.setItem('theme','dark');
+  }else{
+    localStorage.setItem('theme','light');
+  }
+});
+</script>
+
+<footer>تمام حقوق برای سایت دنیای فوتبال محفوظ است.</footer>
+</body>
+</html>
